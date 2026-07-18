@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onyx_notes">ノート</string>
+    <string name="onyx_library">ライブラリ</string>
+    <string name="onyx_storage">ストレージ</string>
+    <string name="onyx_store">ストア</string>
+    <string name="onyx_settings">設定</string>
+    <string name="menu_app_info">アプリ情報</string>
+    <string name="menu_remove_app">ホーム画面から削除</string>
+    <string name="settings_title">ランチャー設定</string>
+    <string name="home_apps_title">ホーム画面のアプリ</string>
+    <string name="home_apps_summary">ホーム画面に表示するアプリを選びます。</string>
+    <string name="home_apps_hint">ホーム画面に表示するアプリをオンにします。</string>
+    <string name="tile_auto_rotate">自動回転</string>
+</resources>

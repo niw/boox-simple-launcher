@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NOTE: Fixed light theme with a plain white background on purpose,
+         which works best on e-ink displays. Popups get an explicit black border
+         and no elevation because shadows are not visible on e-ink.
+         The status bar is black with the default white icons: BOOX SystemUI draws
+         white status icons over normal apps regardless of the requested appearance,
+         so they are invisible on a white status bar. On Android 15, the v35 theme
+         opts out of edge-to-edge enforcement to keep statusBarColor working. See
+         boox_note_air_5c_firmware_test/docs/2026-07-05-status-bar-icon-color.md. -->
+    <style name="AppThemeBase" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:popupMenuStyle">@style/AppTheme.PopupMenu</item>
+        <item name="android:contextPopupMenuStyle">@style/AppTheme.PopupMenu</item>
+        <item name="popupMenuStyle">@style/AppTheme.PopupMenu</item>
+        <item name="android:dropDownListViewStyle">@style/AppTheme.PopupList</item>
+        <!-- NOTE: Paint the switched-on state solid black so it reads on e-ink. -->
+        <item name="colorControlActivated">@android:color/black</item>
+    </style>
+
+    <style name="AppTheme" parent="@style/AppThemeBase" />
+
+    <!-- NOTE: Only the home screen shows the system wallpaper. The status bar is left
+         transparent: OnyxStatusBar forces the firmware to paint it white with dark
+         icons, so no color is needed here. -->
+    <style name="AppTheme.Wallpaper">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="AppTheme.PopupMenu" parent="@android:style/Widget.Material.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+        <item name="android:popupElevation">0dp</item>
+    </style>
+
+    <style name="AppTheme.PopupList" parent="@android:style/Widget.Material.Light.ListView.DropDown">
+        <item name="android:divider">@android:color/black</item>
+        <item name="android:dividerHeight">1dp</item>
+    </style>
+
+    <style name="SettingsRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="SettingsTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsSummary">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>
