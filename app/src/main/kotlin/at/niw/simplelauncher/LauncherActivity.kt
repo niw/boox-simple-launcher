@@ -14,7 +14,10 @@ import android.view.View
 import android.view.WindowInsets
 import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.SeekBar
+import android.widget.TextView
 import androidx.activity.addCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager2.widget.ViewPager2
 import kotlin.math.roundToInt
@@ -141,10 +144,16 @@ class LauncherActivity : AppCompatActivity() {
     private fun showAppMenu(appInfo: AppInfo, anchorView: View) {
         PopupMenu(this, anchorView).apply {
             menuInflater.inflate(R.menu.app, menu)
+            // The threshold only shows on icons that are actually drawn through it.
+            menu.findItem(R.id.iconThreshold).isVisible = adapter.isBinarized(appInfo)
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem.itemId) {
                     R.id.appInfo -> {
                         showApplicationDetailsSettings(appInfo.packageName)
+                        true
+                    }
+                    R.id.iconThreshold -> {
+                        showIconThresholdDialog(appInfo)
                         true
                     }
                     R.id.removeApp -> {
@@ -158,10 +167,49 @@ class LauncherActivity : AppCompatActivity() {
         }.show()
     }
 
+    private fun showIconThresholdDialog(appInfo: AppInfo) {
+        val view = layoutInflater.inflate(R.layout.dialog_icon_threshold, null)
+        val valueLabel = view.findViewById<TextView>(R.id.thresholdValue)
+        val seekBar = view.findViewById<SeekBar>(R.id.thresholdSeekBar)
+        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+                valueLabel.text = getString(R.string.icon_threshold_value, progress)
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar) {}
+
+            override fun onStopTrackingTouch(seekBar: SeekBar) {}
+        })
+        seekBar.progress = adapter.iconThreshold(appInfo)
+        valueLabel.text = getString(R.string.icon_threshold_value, seekBar.progress)
+
+        AlertDialog.Builder(this)
+            .setTitle(appInfo.label)
+            .setView(view)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                applyIconThreshold(appInfo, seekBar.progress)
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.icon_threshold_auto) { _, _ ->
+                applyIconThreshold(appInfo, null)
+            }
+            .show()
+    }
+
+    private fun applyIconThreshold(appInfo: AppInfo, threshold: Int?) {
+        settingsRepository.setIconThreshold(appInfo.id, threshold)
+        adapter.setIconThresholds(settingsRepository.iconThresholds)
+    }
+
     override fun onResume() {
         super.onResume()
         OnyxStatusBar.ensureDarkIcons(this)
         adapter.setWallpaperSupportsDarkText(wallpaperSupportsDarkText())
+        adapter.setMonochromeIcons(settingsRepository.monochromeIcons)
+        adapter.setCircleIcons(settingsRepository.circleIcons)
+        adapter.setIconPadding(settingsRepository.iconPadding)
+        adapter.setIconBorder(settingsRepository.iconBorder)
+        adapter.setIconThresholds(settingsRepository.iconThresholds)
         applyPageFilter()
     }
 
@@ -210,7 +258,7 @@ class LauncherActivity : AppCompatActivity() {
 
     private fun reloadApps() {
         appInfoList = AppInfoList.create(this)
-        settingsRepository.pruneHiddenAppIds(appInfoList.map { it.id }.toSet())
+        settingsRepository.pruneRemovedApps(appInfoList.map { it.id }.toSet())
         applyPageFilter()
     }
 

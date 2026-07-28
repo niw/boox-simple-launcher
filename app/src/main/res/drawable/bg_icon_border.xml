@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOTE: Drawn as the icon view's foreground, so it has no fill. A full bleed adaptive
+     icon would otherwise paint over a border coming from the background. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <stroke
+        android:width="2dp"
+        android:color="@android:color/black" />
+    <corners android:radius="12dp" />
+</shape>

@@ -6,10 +6,21 @@
     <string name="onyx_store">ストア</string>
     <string name="onyx_settings">設定</string>
     <string name="menu_app_info">アプリ情報</string>
+    <string name="menu_icon_threshold">白黒の閾値</string>
     <string name="menu_remove_app">ホーム画面から削除</string>
+    <string name="icon_threshold_value">閾値 %1$d</string>
+    <string name="icon_threshold_auto">自動</string>
     <string name="settings_title">ランチャー設定</string>
     <string name="home_apps_title">ホーム画面のアプリ</string>
     <string name="home_apps_summary">ホーム画面に表示するアプリを選びます。</string>
     <string name="home_apps_hint">ホーム画面に表示するアプリをオンにします。</string>
+    <string name="monochrome_icons_title">アイコンを白黒にする</string>
+    <string name="monochrome_icons_summary">ホーム画面のアイコンを白黒で表示します。</string>
+    <string name="circle_icons_title">アイコンを円形にする</string>
+    <string name="circle_icons_summary">ホーム画面のアイコンをアダプティブアイコンとして円形に切り抜きます。</string>
+    <string name="icon_padding_title">アイコンの周りに余白を空ける</string>
+    <string name="icon_padding_summary">アイコン画像の周りに隙間を空けます。オフにするとアイコンを全面に描きます。</string>
+    <string name="icon_border_title">アイコンに枠線を描く</string>
+    <string name="icon_border_summary">ホーム画面のアイコンの周りに黒い枠線を描きます。</string>
     <string name="tile_auto_rotate">自動回転</string>
 </resources>

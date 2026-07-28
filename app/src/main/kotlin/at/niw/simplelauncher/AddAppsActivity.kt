@@ -49,7 +49,7 @@ class AddAppsActivity : AppCompatActivity() {
     private fun refreshApps() {
         val appInfoList = AppInfoList.create(this)
         val installedAppIds = appInfoList.map { it.id }.toSet()
-        settingsRepository.pruneHiddenAppIds(installedAppIds)
+        settingsRepository.pruneRemovedApps(installedAppIds)
         adapter.update(appInfoList, installedAppIds - settingsRepository.hiddenAppIds)
     }
 }

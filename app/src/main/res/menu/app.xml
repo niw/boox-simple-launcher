@@ -4,6 +4,9 @@
         android:id="@+id/appInfo"
         android:title="@string/menu_app_info" />
     <item
+        android:id="@+id/iconThreshold"
+        android:title="@string/menu_icon_threshold" />
+    <item
         android:id="@+id/removeApp"
         android:title="@string/menu_remove_app" />
 </menu>
